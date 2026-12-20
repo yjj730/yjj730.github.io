@@ -1,5 +1,5 @@
 window.BLOG_DATA = {
-  siteTitle: "一个资深人类的小站",
+  siteTitle: "人类小站",
   name: "一个资深人类",
   avatarText: "人",
   eyebrow: "Hi，我是伊嘉杰",

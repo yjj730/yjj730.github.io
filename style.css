@@ -1300,3 +1300,48 @@ code {
   .footer { padding: 24px 18px 38px; }
   .to-top { right: 14px; bottom: 16px; width: 40px; height: 40px; }
 }
+
+
+/* =========================================================
+   视觉细节：音乐占位图标 / 排版平衡 / 更舒服的间距
+   ========================================================= */
+.music-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  transition: transform 0.2s, background 0.2s;
+}
+.music-item:hover .music-icon {
+  transform: scale(1.08);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.hero-title,
+.section-head h2,
+.post-title,
+.achievement-title { text-wrap: balance; }
+.hero-tagline,
+.section-intro,
+.achievement-desc,
+.post-excerpt,
+.story-card p { text-wrap: pretty; }
+
+@media (min-width: 820px) {
+  .about-grid { align-items: start; }
+  .card { padding: 26px; }
+  .section { padding: 60px 22px; }
+  .achievement { transition: transform 0.2s, border-color 0.2s, background 0.2s; }
+}
+@media (max-width: 560px) {
+  .music-icon { width: 36px; height: 36px; font-size: 15px; }
+  .nav-links { gap: 15px; }
+  .nav-links a { font-size: 12.5px; }
+  .section { scroll-margin-top: 58px; }
+}

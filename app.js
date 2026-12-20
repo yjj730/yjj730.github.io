@@ -72,8 +72,8 @@
   }
 
   /* ---------- 渲染基础信息 ---------- */
-  document.title = data.siteTitle || "我的博客";
-  if ($("#brandName")) $("#brandName").textContent = data.siteTitle || "我的博客";
+  document.title = data.siteTitle || "人类小站";
+  if ($("#brandName")) $("#brandName").textContent = data.siteTitle || "人类小站";
   if ($("#avatar")) $("#avatar").textContent = data.avatarText || (data.name || "我").slice(0, 1);
   if ($("#heroEyebrow")) $("#heroEyebrow").textContent = data.eyebrow || "";
   if ($("#heroName")) $("#heroName").textContent = data.name || "一个资深人类";
@@ -273,11 +273,14 @@
   var songs = (data.music && data.music.items) || [];
   if (musicList) {
     musicList.innerHTML = songs.map(function (song, i) {
+      var lead = song.src
+        ? '<button class="play-btn" type="button" data-index="' + i + '" aria-label="播放 ' + esc(song.title) + '">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>' +
+          "</button>"
+        : '<span class="music-icon" aria-hidden="true">♪</span>';
       return (
         '<div class="music-item" data-index="' + i + '" style="--i: ' + i + '">' +
-          '<button class="play-btn" type="button" data-index="' + i + '" aria-label="播放 ' + esc(song.title) + '">' +
-            '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>' +
-          "</button>" +
+          lead +
           '<div class="music-meta">' +
             '<div class="music-title">' + esc(song.title) + "</div>" +
             '<div class="music-artist">' + esc(song.artist || "未知歌手") + "</div>" +
@@ -409,7 +412,7 @@
     if (!customList) return;
     var items = loadCustom();
     if (!items.length) {
-      customList.innerHTML = '<div class="custom-empty">还没有记录，先在上面写一条吧。</div>';
+      customList.innerHTML = '<div class="custom-empty">本子还是空的，先写一条吧。</div>';
       return;
     }
     customList.innerHTML = items.map(function (item, i) {
@@ -434,7 +437,7 @@
       customLabel.value = "";
       customValue.value = "";
       renderCustom();
-      toast("已保存在当前浏览器");
+      toast("已记在当前浏览器里");
       customLabel.focus();
     });
     customList.addEventListener("click", function (e) {
