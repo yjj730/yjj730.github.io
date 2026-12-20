@@ -133,7 +133,7 @@
       "网易云音乐 · 191 首红心",
       "巅峰极速 · 车神 25 阶",
       "抖音 1229 粉丝",
-      "记录生活 · 保持热爱"
+      "自己做的网站 · 慢慢更新"
     ]);
     var tickerHtml = tickerItems.map(function (t) {
       return '<span class="ticker-item">' + esc(t) + "</span>";
@@ -494,12 +494,32 @@
     }
     if (toTopEl) toTopEl.classList.toggle("show", y > 520);
   }
+  var navLinks = $$(".nav-links a");
+  var spySections = navLinks.map(function (a) {
+    var id = (a.getAttribute("href") || "").replace(/^#/, "");
+    return id ? document.getElementById(id) : null;
+  }).filter(Boolean);
+  function updateActiveNav() {
+    if (!navLinks.length) return;
+    var probe = window.scrollY + 150;
+    var current = null;
+    spySections.forEach(function (sec) {
+      if (sec.offsetTop <= probe) current = sec;
+    });
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", !!current && a.getAttribute("href") === "#" + current.id);
+    });
+  }
   window.addEventListener("scroll", function () {
     if (scrollTicking) return;
     scrollTicking = true;
-    requestAnimationFrame(updateScrollUI);
+    requestAnimationFrame(function () {
+      updateScrollUI();
+      updateActiveNav();
+    });
   }, { passive: true });
   updateScrollUI();
+  updateActiveNav();
   if (toTopEl) {
     toTopEl.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
